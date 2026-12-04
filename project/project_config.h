@@ -185,6 +185,7 @@
 #define DEV_SENSOR_SP0A19           1
 #define DEV_SENSOR_SP0718           1
 #define DEV_SENSOR_BF3A03           1
+#define DEV_SENSOR_BF20A6           1
 #define DEV_SENSOR_BF30A2           1
 #define DEV_SENSOR_BF2013           1
 #define DEV_SENSOR_BF3703           1

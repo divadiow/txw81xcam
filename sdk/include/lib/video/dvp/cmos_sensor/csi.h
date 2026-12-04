@@ -233,6 +233,10 @@ void vpp_put_psram(uint32 yuvbuf_addr,uint32 s_w,uint32 s_h);
 #define DEV_SENSOR_BF3A03  				(0||CMOS_AUTO_LOAD)
 #endif
 
+#ifndef DEV_SENSOR_BF20A6
+#define DEV_SENSOR_BF20A6  				(0||CMOS_AUTO_LOAD)
+#endif
+
 #ifndef DEV_SENSOR_BF3703
 #define DEV_SENSOR_BF3703  				(0||CMOS_AUTO_LOAD)
 #endif
@@ -368,6 +372,11 @@ extern SENSOR_OP_SECTION const _Sensor_Adpt_ gc0312_cmd;
 #if DEV_SENSOR_BF3A03
 extern const _Sensor_Ident_ bf3a03_init;
 extern SENSOR_OP_SECTION const _Sensor_Adpt_ bf3a03_cmd;
+#endif
+
+#if DEV_SENSOR_BF20A6
+extern const _Sensor_Ident_ bf20a6_init;
+extern SENSOR_OP_SECTION const _Sensor_Adpt_ bf20a6_cmd;
 #endif
 
 #if DEV_SENSOR_BF3703

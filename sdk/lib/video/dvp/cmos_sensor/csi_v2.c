@@ -33,6 +33,8 @@ uint8 u8Addrbytnum,u8Databytnum;
 static uint8 g_byDevWriteAddr;
 static uint8 g_byDevReadAddr;
 
+static uint8 dvp_swap_d5_d6 = 0;
+
 _Sensor_Ident_ *devSensorInit=NULL;
 
 Vpp_stream photo_msg;
@@ -70,6 +72,10 @@ static const _Sensor_Ident_ *devSensorInitTable[] = {
 
 #if DEV_SENSOR_BF3A03	
 	&bf3a03_init,
+#endif
+
+#if DEV_SENSOR_BF20A6
+	&bf20a6_init,
 #endif
 
 #if DEV_SENSOR_BF3703	
@@ -182,6 +188,10 @@ static const _Sensor_Adpt_ *devSensorOPTable[] = {
 	&bf3a03_cmd,
 #endif
 
+#if DEV_SENSOR_BF20A6
+	&bf20a6_cmd,
+#endif
+
 #if DEV_SENSOR_BF3703	
 	&bf3703_cmd,
 #endif
@@ -289,6 +299,10 @@ static const char *devSensorNameTable[] = {
 
 #if DEV_SENSOR_BF3A03
     "bf3a03",
+#endif
+
+#if DEV_SENSOR_BF20A6
+    "bf20a6",
 #endif
 
 #if DEV_SENSOR_BF3703
@@ -1194,6 +1208,23 @@ static _Sensor_Adpt_ * sensorAutoCheck(struct i2c_device *p_iic,uint8 *init_buf)
 	return devSensor_Struct;
 }
 
+/*******************************************************************************
+* Function Name  : CSI_Swap_D5_D6
+* Description    : Swaps camera data lines D5 and D6
+* Input          : Enable bit
+* Output         : None
+* Return         : None
+*******************************************************************************/
+
+void csi_set_swap_d5_d6(uint8 enable) {
+    dvp_swap_d5_d6 = enable ? 1 : 0;
+    if (dvp_test) {
+        dvp_set_exchange_d5_d6(dvp_test, dvp_swap_d5_d6);
+    }
+}
+
+
+
 volatile uint8 yuv_buf_head[16]__attribute__ ((section(".sbss")));;
 #if DET_EN
 //uint8 motion_detect_buf[9*1024/*((IMAGE_W+31)/32)  * ((IMAGE_H+31)/32) + 3 + 4*((IMAGE_W+31)/32)*/]__attribute__ ((aligned(4)));//加3是为了防止blk数不是word对齐
@@ -1875,7 +1906,7 @@ bool csi_yuv_mode(){
 			}
 			
 	}
-	i2c_close(iic_test);
+	//i2c_close(iic_test);
 	
 	os_printf("SENSR ident ok:%d*%d\r\n",p_sensor_cmd->pixelw,p_sensor_cmd->pixelh);
 
@@ -1977,7 +2008,7 @@ bool csi_yuv_mode(){
 	vpp_set_watermark1_mode(vpp_test,0);
 	vpp_set_water1_rc(vpp_test,0);
 	
-	dvp_set_exchange_d5_d6(dvp_test,0);
+	dvp_set_exchange_d5_d6(dvp_test, dvp_swap_d5_d6);
 	
 	os_printf("csi IRQ init\r\n");
 	dvp_request_irq(dvp_test,SII_ISR, (dvp_irq_hdl )&dvp_sip_isr,0);

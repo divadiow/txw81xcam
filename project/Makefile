@@ -408,6 +408,7 @@ SRC_C += ../sdk/lib/bus/spi/spi_nor/spi_nor_bus.c
 SRC_C += ../sdk/lib/bus/iic/sensor/sensor_bf2013.c
 SRC_C += ../sdk/lib/bus/iic/sensor/sensor_bf3703.c
 SRC_C += ../sdk/lib/bus/iic/sensor/sensor_bf3a03.c
+SRC_C += ../sdk/lib/bus/iic/sensor/sensor_bf20a6.c
 SRC_C += ../sdk/lib/bus/iic/sensor/sensor_gc0308.c
 SRC_C += ../sdk/lib/bus/iic/sensor/sensor_gc0309.c
 SRC_C += ../sdk/lib/bus/iic/sensor/sensor_gc0328.c
